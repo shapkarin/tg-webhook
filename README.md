@@ -1,164 +1,73 @@
-# Telegram Bot API Webhook Manager
+# React + TypeScript + Vite
 
-> **v0.9a** — Autonomous browser-based tool for managing Telegram Bot webhooks and messaging.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**Latest version:** [bagart.github.io/tg-webhook](https://bagart.github.io/tg-webhook)
+Currently, two official plugins are available:
 
-## Overview
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-A single-file HTML application that runs entirely in the browser. No backend, no server, no build step. Connects directly to the Telegram Bot API to manage webhook settings and chat with users/groups.
+## React Compiler
 
-Open `index.html` in any modern browser and start managing your bots.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Features
+## Expanding the ESLint configuration
 
-### Token Management
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-| Feature | Description |
-|---|---|
-| Multi-bot support | Store and switch between multiple bot tokens |
-| Quick login | Click any saved bot card to instantly enter its manager |
-| Token validation | Automatic verification via `getMe` on add and on page load |
-| Secure storage | Tokens stored in browser `localStorage`, never sent anywhere except Telegram API |
-| Delete tokens | Remove saved tokens with one click |
-| Quick Add | Add new token directly from the manager sidebar |
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-### Webhook Management
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-| Feature | Description |
-|---|---|
-| Current status | View active webhook URL, certificate, pending updates, allowed updates, IP, last error |
-| Health check | Visual indicator (green/red/white/gray) via HEAD request to webhook URL |
-| Set webhook | Configure URL, max connections (1–100), secret token, IP address, allowed updates |
-| Remove webhook | Delete webhook with confirmation |
-| Smart suggestions | Auto-suggests webhook URL based on current page location |
-| Dirty detection | Save button activates only when changes are made |
-| Change preview | JSON diff dialog before saving — see exactly what will change |
-
-### Presets
-
-| Feature | Description |
-|---|---|
-| Save presets | Save current webhook configuration as named preset |
-| Quick load | Click preset chip to load saved configuration |
-| Auto-naming | Default preset name = hostname + allowed updates |
-| Per-bot | Presets stored per `@username` |
-
-### Messaging
-
-| Feature | Description |
-|---|---|
-| Long polling | Real-time message listening via `getUpdates` with abort-safe controller |
-| Users list | Private chat users grouped by session / online (<5m) / offline |
-| Groups list | Groups and supergroups with same grouping |
-| Section toggle | Switch between Users and Groups views (default: Users) |
-| Chat panel | Direct messaging with incoming/outgoing bubbles |
-| Mass broadcast | Send message to multiple selected users/groups with retry |
-| Unread badges | Per-user/group unread message counters |
-| Message status | Pending / success / error indicators on sent messages |
-| Event log | Real-time polling status and send result log |
-
-### Logging
-
-| Feature | Description |
-|---|---|
-| Error-only logs | Only API errors and webhook changes — no noise |
-| JSON diff format | Changes shown as before → after with pretty-printed JSON |
-| Copy on click | Click any JSON block to copy it to clipboard |
-| Per-bot persistence | Logs saved per `@username` in localStorage |
-| Historical logs | Previously saved logs restored when entering a bot's manager |
-
-### Themes
-
-| Theme | Description |
-|---|---|
-| **Dark** (default) | GitHub Dark inspired — muted green accents, blue primary |
-| **Light** | Clean light theme with standard colors |
-| **Hack** | Matrix/Hacker style — monospace font, bright green on black |
-
-Theme selection persists via `localStorage`.
-
-## Supported Allowed Updates
-
-| Type | Description |
-|---|---|
-| `message` | Ordinary messages |
-| `edited_message` | Edited messages |
-| `channel_post` | Channel posts |
-| `edited_channel_post` | Edited channel posts |
-| `callback_query` | Inline keyboard callbacks |
-| `inline_query` | Inline mode queries |
-| `chosen_inline_result` | Chosen inline results |
-| `my_chat_member` | Bot's chat member status changes |
-| `chat_member` | Chat member status changes |
-| `chat_join_request` | Chat join requests |
-
-## Telegram API Methods Used
-
-| Method | Purpose |
-|---|---|
-| `getMe` | Retrieve bot information (name, username) |
-| `getWebhookInfo` | Get current webhook configuration |
-| `setWebhook` | Set or update webhook URL and options |
-| `deleteWebhook` | Remove the current webhook |
-| `getUpdates` | Long polling for messages (Messaging tab) |
-| `sendMessage` | Send message to user/group (Messaging tab) |
-
-## Browser Compatibility
-
-Requires a modern browser with support for:
-
-- `fetch` API with `AbortController`
-- `async/await`
-- `Promise.allSettled`
-- `localStorage`
-- CSS Custom Properties
-
-Tested on: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
-
-## Technology
-
-| Component | Choice |
-|---|---|
-| CSS Framework | [Pico CSS v2](https://picocss.com/) (CDN) |
-| JavaScript | Vanilla ES2020, no dependencies |
-| Build | None — single HTML file |
-
-## Project Structure
-
-```
-public/tg/
-├── index.html     ← The application (single file)
-├── agent.md       ← Build plan for AI agents
-└── README.md      ← This file
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-## Quick Start
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-1. Download or clone the repository
-2. Open `public/tg/index.html` in your browser
-3. Enter your bot token (from [@BotFather](https://t.me/BotFather))
-4. Click **Add** — the bot is validated and saved
-5. Click the bot card to manage its webhook or messaging
-6. Configure webhook URL and settings, then **Apply**
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Security
-
-- Tokens are stored only in your browser's `localStorage`
-- All API calls go directly from your browser to `api.telegram.org`
-- No proxy, no backend, no data collection
-- Clear browser data to remove all stored tokens
-
-## Version History
-
-| Version | Date | Notes |
-|---|---|---|
-| **0.9a** | 2026-03 | Initial autonomous release, dark theme, log persistence, webhook cache, messaging, groups, presets, hack theme |
-
-## License
-
-See repository license.
-
----
-
-**Live:** [bagart.github.io/tg-webhook](https://bagart.github.io/tg-webhook)
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
